@@ -38,14 +38,6 @@ jobs:
           test -f lib/main.dart
           echo "Flutter source files found."
 
-      - name: Generate Android platform files
-        run: flutter create --platforms=android --project-name diploma_assistant .
-
-      - name: Set Arabic app name
-        run: |
-          sed -i 's|android:label="[^"]*"|android:label="مساعد الدبلوم"|' android/app/src/main/AndroidManifest.xml
-          grep -n 'android:label' android/app/src/main/AndroidManifest.xml
-
       - name: Verify Android Gradle files
         run: |
           test -f android/app/build.gradle || test -f android/app/build.gradle.kts
